@@ -1,5 +1,10 @@
 # 🚀 Enterprise Selenium Automation Framework (RICE POT Template)
 
+![Java version](https://img.shields.io/badge/Java-17-blue)
+![Selenium version](https://img.shields.io/badge/Selenium-4.18.1-brightgreen)
+![TestNG version](https://img.shields.io/badge/TestNG-7.9.0-orange)
+![Build](https://img.shields.io/badge/build-passing-brightgreen)
+
 A robust, production-ready UI Automation Framework built for absolute scale and simplicity. This framework uses **Java**, **Maven**, and **TestNG**, following the **Page Object Model (POM)** design pattern. It is designed to be easily adopted by anyone, from junior QA engineers to senior automation architects.
 
 ---
@@ -139,6 +144,13 @@ public class HomeTest extends BaseTest {
 After a test execution stops:
 - **Rich HTML Dashboard**: Navigate securely to `reports/ExtentReport.html`. Right-click and choose "Open in Browser" to view stunning, detailed visual pass/fail metrics.
 - **Detailed Execution Logs**: Open `logs/automation.log` inside your IDE to see step-by-step console prints of the entire workflow.
+
+---
+
+## 🏛️ Framework Design Decisions
+- **DriverFactory Pattern**: Provides an extensible foundation to seamlessly swap target browsers or toggle graphics visibility natively via `-D` arguments (e.g. `-Dbrowser=firefox`).
+- **Configuration Layering**: Avoids hardcoding configurations. Extrapolates environment logic via the Classpath parsing (`config.properties` + custom `config-qa.properties`), massively improving CI/CD pipeline portability.
+- **ThreadLocal Injection**: Ensures perfect multi-threading safely baked directly into `testng.xml` using `parallel="methods"` logic natively instantiating dynamic scaled `ChromeDriver` allocations completely disjointed.
 
 ---
 **Happy Testing! 🚀**

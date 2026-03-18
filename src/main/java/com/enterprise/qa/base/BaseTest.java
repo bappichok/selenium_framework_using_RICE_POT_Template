@@ -4,10 +4,6 @@ import com.enterprise.qa.utils.PropertiesUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.chrome.ChromeOptions;
-import org.openqa.selenium.edge.EdgeDriver;
-import org.openqa.selenium.firefox.FirefoxDriver;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 
@@ -27,28 +23,14 @@ public class BaseTest {
     @BeforeMethod(alwaysRun = true)
     public void setUp() {
         prop = PropertiesUtils.getProperties();
-        String browserName = prop.getProperty("browser");
-        logger.info("Initializing browser: " + browserName);
-
-        if (browserName.equalsIgnoreCase("chrome")) {
-            ChromeOptions options = new ChromeOptions();
-            options.addArguments("--remote-allow-origins=*");
-            if (Boolean.parseBoolean(System.getProperty("headless", "false"))) {
-                options.addArguments("--headless", "--disable-gpu", "--window-size=1920,1080");
-            }
-            driver.set(new ChromeDriver(options));
-        } else if (browserName.equalsIgnoreCase("firefox")) {
-            driver.set(new FirefoxDriver());
-        } else if (browserName.equalsIgnoreCase("edge")) {
-            driver.set(new EdgeDriver());
-        } else {
-            logger.error("Unsupported browser: " + browserName);
-            throw new IllegalArgumentException("Unsupported browser: " + browserName);
-        }
+        String browserName = prop.getProperty("browser", "chrome");
+        
+        logger.info("Initializing {} browser on {} environment", browserName, prop.getProperty("env", "qa"));
+        driver.set(DriverFactory.createDriver(browserName));
 
         getDriver().manage().window().maximize();
         getDriver().manage().timeouts().pageLoadTimeout(Duration.ofSeconds(30));
-        getDriver().manage().timeouts().implicitlyWait(Duration.ofSeconds(Long.parseLong(prop.getProperty("implicitWait"))));
+        getDriver().manage().timeouts().implicitlyWait(Duration.ofSeconds(Long.parseLong(prop.getProperty("implicitWait", "10"))));
         
         logger.info("Navigating to URL: " + prop.getProperty("url"));
         getDriver().get(prop.getProperty("url"));
@@ -59,7 +41,7 @@ public class BaseTest {
         if (getDriver() != null) {
             getDriver().quit();
             driver.remove();
-            logger.info("Browser closed and ThreadLocal driver instance removed.");
+            logger.info("Browser closed and ThreadLocal driver instance safely removed.");
         }
     }
 }

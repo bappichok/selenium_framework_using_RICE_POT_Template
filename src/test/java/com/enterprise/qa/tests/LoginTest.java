@@ -16,7 +16,7 @@ public class LoginTest extends BaseTest {
         return JsonDataReader.getJsonData("src/test/resources/testData/loginUsers.json");
     }
 
-    @Test(dataProvider = "loginData", description = "Verify various login scenarios iteratively using DataProvider")
+    @Test(dataProvider = "loginData", description = "Verify various login scenarios iteratively using DataProvider", groups = {"smoke", "regression"})
     public void testLoginScenarios(Map<String, Object> data) {
         String scenario = (String) data.get("scenario");
         String username = (String) data.get("username");

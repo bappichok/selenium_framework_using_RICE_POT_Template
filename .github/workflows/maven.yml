@@ -9,6 +9,9 @@ on:
 jobs:
   run-automated-tests:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        browser: [chrome, firefox]
 
     steps:
     - name: Checkout Code Repository
@@ -21,19 +24,24 @@ jobs:
         distribution: 'temurin'
         cache: 'maven'
         
-    - name: Run Maven TestNG Automation
-      run: mvn -B -Dheadless=true clean test
+    - name: Ensure Browsers are Installed
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y google-chrome-stable firefox
+        
+    - name: Run Maven TestNG Matrix Automation
+      run: mvn -B "-Dheadless=true" "-Denv=qa" "-Dbrowser=${{ matrix.browser }}" clean test
       
-    - name: Archive Test HTML Reports
+    - name: Archive Full Reports Directory
       if: always()
       uses: actions/upload-artifact@v4
       with:
-        name: ExtentReports-UI-Results
-        path: reports/ExtentReport.html
+        name: ExtentReports-UI-Results-${{ matrix.browser }}
+        path: reports/
         
     - name: Archive Test Logs
       if: always()
       uses: actions/upload-artifact@v4
       with:
-        name: Framework-Execution-Logs
+        name: Framework-Execution-Logs-${{ matrix.browser }}
         path: logs/automation.log

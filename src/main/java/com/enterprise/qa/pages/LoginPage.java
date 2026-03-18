@@ -9,12 +9,12 @@ public class LoginPage {
 
     private WebDriver driver;
 
-    // Locators - using ONLY XPath
-    private By usernameInput = By.xpath("//input[@id='user-name']");
-    private By passwordInput = By.xpath("//input[@id='password']");
-    private By loginButton = By.xpath("//input[@id='login-button']");
+    // Locators - Optimized from simple XPaths to By.id
+    private By usernameInput = By.id("user-name");
+    private By passwordInput = By.id("password");
+    private By loginButton = By.id("login-button");
     private By errorMessage = By.xpath("//h3[@data-test='error']");
-    private By inventoryContainer = By.xpath("//div[@id='inventory_container']");
+    private By inventoryContainer = By.id("inventory_container");
 
     public LoginPage(WebDriver driver) {
         this.driver = driver;
