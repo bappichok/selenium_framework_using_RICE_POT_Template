@@ -1,46 +1,112 @@
-# Enterprise Selenium Automation Framework
+# 🚀 Enterprise Selenium Automation Framework (RICE POT Template)
 
-This is a production-ready enterprise Selenium automation framework built with **Java**, **Maven**, and **TestNG**. It strictly follows the **Page Object Model (POM)** pattern, uses only **XPath locators**, and implements thread-safe parallel execution capabilities.
+A robust, production-ready UI Automation Framework built for absolute scale and simplicity. This framework uses **Java**, **Maven**, and **TestNG**, following the **Page Object Model (POM)** design pattern. It is designed to be easily adopted by anyone, from junior QA engineers to senior automation architects.
 
-## 🚀 Key Features
-- **Page Object Model (POM)**: Complete physical separation of test scripts and page locators.
-- **Robust Synchronization**: Completely eradicates `Thread.sleep()` in favor of dynamic explicit waits (`WebDriverWait` with `ExpectedConditions`).
-- **Parallel Execution Support**: Utilizes `ThreadLocal<WebDriver>` to support concurrent execution safely.
-- **Advanced HTML Reporting**: Incorporates `ExtentReports` via a custom TestNG `ITestListener` to automatically generate rich, embeddable HTML reports.
-- **Detailed Logging**: Integrates `Log4j2` for robust console and system logging (`logs/automation.log`).
+---
 
-## 📁 Project Structure
+## ✨ Core Features
+- **Page Object Model (POM)**: Complete physical separation of test logic from UI locators, keeping maintenance effortless.
+- **Thread-Safe Parallel Execution**: Powered by `ThreadLocal<WebDriver>` to prevent session collisions when running hundreds of tests simultaneously.
+- **Data-Driven (JSON)**: Easily test dozens of scenarios by simply appending data to a JSON file—no Java code duplication required.
+- **Auto-Retries for Flakiness**: Automatically re-runs randomly failed tests (due to network drops) gracefully before failing the build.
+- **Rich HTML Reporting**: Fully integrated with **ExtentReports** and **Log4j2** for beautiful dashboards.
+- **CI/CD Cloud Ready**: Native GitHub Actions pipeline included for automated testing on pull requests.
 
-```text
-├── src/main/java/com/enterprise/qa
-│   ├── base/BaseTest.java           # ThreadLocal Driver initialization and teardown
-│   ├── pages/LoginPage.java         # Example POM using pure XPath
-│   ├── utils/WaitUtils.java         # Synchronization utilities
-│   ├── utils/PropertiesUtils.java   # Properties reader
-│   ├── utils/ExtentManager.java     # ExtentReports configuration
-│   └── listeners/TestListener.java  # Custom TestNG listener for reporting
-├── src/main/resources
-│   ├── config.properties            # Configurations (browser, url, etc.)
-│   └── log4j2.xml                   # Log4j configurations
-├── src/test/java/com/enterprise/qa
-│   └── tests/LoginTest.java         # TestNG test scenarios
-├── testng.xml                       # Execution suite and listener link
-├── pom.xml                          # Project dependencies
-└── README.md                        # Documentation
+---
+
+## 🛠️ Prerequisites
+
+Before you start, ensure you have the following installed on your machine:
+1. **Java Development Kit (JDK) 11 or higher** (JDK 17 recommended)
+2. **Apache Maven** (3.6.0 or higher)
+3. **Google Chrome Browser**
+4. **An IDE** (IntelliJ IDEA, Eclipse, or VS Code)
+5. **Git**
+
+---
+
+## 🏃‍♂️ Getting Started (Step-by-Step Setup)
+
+### Step 1: Clone the Repository
+Open your terminal and clone the framework to your local machine:
+```bash
+git clone https://github.com/bappichok/selenium_framework_using_RICE_POT_Template.git
+cd selenium_framework_using_RICE_POT_Template
 ```
 
-## 🛠 Prerequisites
-- **Java 11+**
-- **Maven 3.6+**
+### Step 2: Import into Your IDE
+- **IntelliJ IDEA**: Open IntelliJ -> `File` -> `Open` -> Select the `pom.xml` file -> Choose `Open as Project`.
+- **Eclipse**: `File` -> `Import` -> `Existing Maven Projects` -> Select the newly cloned folder.
 
-## 🏃‍♂️ How to Run
-1. **Using Maven (Command Line):**
-   ```bash
-   mvn clean test
-   ```
-2. **Using your IDE:**
-   Right-click `testng.xml` and select **Run configuration**.
+### Step 3: Ensure Maven Downloads Dependencies
+Once opened, your IDE will automatically detect the `pom.xml` and download Selenium, TestNG, and all reporting libraries securely from the internet. 
+*(If using a pure terminal, you can manually trigger this by running `mvn clean compile`).*
 
-## 📊 Reports & Logs
-- **HTML Report:** After execution, open `reports/ExtentReport.html`.
-- **Logs:** Review step actions inside `logs/automation.log`.
+---
+
+## 💻 How to Run the Tests
+
+You can run the test suite in a few different ways:
+
+**Method 1: Using Maven (Recommended for CI/CD & Terminal)**
+Open your terminal in the project root folder and execute:
+```bash
+# Run tests normally in Google Chrome
+mvn clean test
+
+# Run tests headlessly (without opening a visible browser window)
+mvn clean test -Dheadless=true
+```
+
+**Method 2: Using TestNG XML (Recommended in IDE)**
+1. Open the `testng.xml` file inside your IDE.
+2. Right-click anywhere in the code window.
+3. Select **"Run '.../testng.xml'"**.
+
+---
+
+## 📖 How to Write a New Test
+
+Adding a new test to this framework is incredibly simple and standardized. Follow these 3 easy steps:
+
+### 1. Create a Page Object (`src/main/java/com/enterprise/qa/pages/`)
+Create a new Java class for the webpage you are testing. Define your locators using **XPath** and write interaction methods using the built-in `WaitUtils` to avoid `Thread.sleep()`!
+```java
+public class HomePage {
+    private WebDriver driver;
+    private By welcomeMessage = By.xpath("//h2[@class='welcome']");
+
+    public HomePage(WebDriver driver) { this.driver = driver; }
+
+    public String getMessage() {
+        return WaitUtils.waitForElementVisible(driver, welcomeMessage, 10).getText();
+    }
+}
+```
+
+### 2. Supply Test Data (`src/test/resources/testData/`)
+If your test relies on specific data (like usernames or search queries), add it directly to `loginUsers.json` or create a new JSON mapping file.
+
+### 3. Create the Test Script (`src/test/java/com/enterprise/qa/tests/`)
+Create a new Test class extending `BaseTest`. Instantiate your Page Object and perform your physical TestNG assertions here.
+```java
+public class HomeTest extends BaseTest {
+    @Test
+    public void verifyWelcomeMessage() {
+        HomePage home = new HomePage(getDriver());  // Always use getDriver() !
+        Assert.assertEquals(home.getMessage(), "Welcome Back!");
+    }
+}
+```
+*Don't forget to link your newly created test class inside the `testng.xml` file so the suite executes it!*
+
+---
+
+## 📊 Viewing Reports & Logs
+
+After a test execution stops:
+- **Rich HTML Dashboard**: Navigate securely to `reports/ExtentReport.html`. Right-click and choose "Open in Browser" to view stunning, detailed visual pass/fail metrics.
+- **Detailed Execution Logs**: Open `logs/automation.log` inside your IDE to see step-by-step console prints of the entire workflow.
+
+---
+**Happy Testing! 🚀**
