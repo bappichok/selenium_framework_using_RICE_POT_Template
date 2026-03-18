@@ -27,6 +27,36 @@ Before you start, ensure you have the following installed on your machine:
 
 ---
 
+## 📁 Detailed Project Structure
+
+```text
+├── src/main/java/com/enterprise/qa
+│   ├── base/BaseTest.java           # ThreadLocal Driver initialization and teardown
+│   ├── pages/LoginPage.java         # Example POM using pure XPath
+│   ├── utils/WaitUtils.java         # Synchronization mechanisms
+│   ├── utils/PropertiesUtils.java   # Config file reader
+│   ├── utils/ExtentManager.java     # ExtentReports initialization
+│   ├── utils/JsonDataReader.java    # JSON File Parameterization logic
+│   ├── utils/CaptureUtil.java       # Automated Screenshot Evidence utility
+│   ├── listeners/TestListener.java  # ExtentReports TestNG execution map
+│   ├── listeners/RetryAnalyzer.java # Auto-Retry flaky tests logic
+│   └── listeners/AnnotationTransformer.java # TestNG hook for Retries
+├── src/main/resources
+│   ├── config.properties            # Environment properties (browser, url)
+│   └── log4j2.xml                   # Log4j console & file tracking logic
+├── src/test/java/com/enterprise/qa/tests
+│   └── LoginTest.java               # Test Executions driven by JSON DataProvider
+├── src/test/resources/testData
+│   └── loginUsers.json              # Physical mapped data execution combos
+├── .github/workflows
+│   └── maven.yml                    # Automated GitHub CI/CD Actions pipeline
+├── testng.xml                       # Master executing test suite trigger via Maven
+├── pom.xml                          # ExtentReports, Log4j, Jackson core & Selenium dependencies
+└── README.md
+```
+
+---
+
 ## 🏃‍♂️ Getting Started (Step-by-Step Setup)
 
 ### Step 1: Clone the Repository
