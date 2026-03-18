@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Enterprise QA Suite" verbose="2">
+    <listeners>
+        <listener class-name="com.enterprise.qa.listeners.TestListener" />
+    </listeners>
+    <test name="Login Tests">
+        <classes>
+            <class name="com.enterprise.qa.tests.LoginTest"/>
+        </classes>
+    </test>
+</suite>
