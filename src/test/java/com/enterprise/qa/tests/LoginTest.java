@@ -2,36 +2,37 @@ package com.enterprise.qa.tests;
 
 import com.enterprise.qa.base.BaseTest;
 import com.enterprise.qa.pages.LoginPage;
+import com.enterprise.qa.utils.JsonDataReader;
 import org.testng.Assert;
+import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
+
+import java.util.Map;
 
 public class LoginTest extends BaseTest {
 
-    @Test(priority = 1, description = "Verify successful login with valid credentials")
-    public void testValidLogin() {
-        LoginPage loginPage = new LoginPage(getDriver());
-        loginPage.login("standard_user", "secret_sauce");
-        
-        Assert.assertTrue(loginPage.isLoginSuccessful(), "Login was not successful, inventory page not displayed.");
+    @DataProvider(name = "loginData")
+    public Object[][] getLoginData() {
+        return JsonDataReader.getJsonData("src/test/resources/testData/loginUsers.json");
     }
 
-    @Test(priority = 2, description = "Verify error message on invalid login credentials")
-    public void testInvalidLogin() {
-        LoginPage loginPage = new LoginPage(getDriver());
-        loginPage.login("invalid_user", "invalid_password");
-        
-        String errorMessage = loginPage.getErrorMessage();
-        Assert.assertTrue(errorMessage.contains("Epic sadface: Username and password do not match any user in this service"), 
-                "Error message did not match expected text. Actual: " + errorMessage);
-    }
+    @Test(dataProvider = "loginData", description = "Verify various login scenarios iteratively using DataProvider")
+    public void testLoginScenarios(Map<String, Object> data) {
+        String scenario = (String) data.get("scenario");
+        String username = (String) data.get("username");
+        String password = (String) data.get("password");
+        boolean expectedSuccess = (Boolean) data.get("expectedSuccess");
+        String expectedError = (String) data.get("expectedError");
 
-    @Test(priority = 3, description = "Verify error message when login with locked out user")
-    public void testLockedOutUserLogin() {
         LoginPage loginPage = new LoginPage(getDriver());
-        loginPage.login("locked_out_user", "secret_sauce");
-        
-        String errorMessage = loginPage.getErrorMessage();
-        Assert.assertTrue(errorMessage.contains("Epic sadface: Sorry, this user has been locked out."), 
-                "Error message did not match expected text. Actual: " + errorMessage);
+        loginPage.login(username, password);
+
+        if (expectedSuccess) {
+            Assert.assertTrue(loginPage.isLoginSuccessful(), "Expected successful login but inventory page wasn't displayed for: " + scenario);
+        } else {
+            String actualError = loginPage.getErrorMessage();
+            Assert.assertTrue(actualError.contains(expectedError), 
+                "Error mismatch for scenario: " + scenario + ". Expected: '" + expectedError + "' Actual: '" + actualError + "'");
+        }
     }
 }

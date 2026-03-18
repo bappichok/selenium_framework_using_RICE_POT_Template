@@ -3,6 +3,7 @@
 <suite name="Enterprise QA Suite" verbose="2">
     <listeners>
         <listener class-name="com.enterprise.qa.listeners.TestListener" />
+        <listener class-name="com.enterprise.qa.listeners.AnnotationTransformer" />
     </listeners>
     <test name="Login Tests">
         <classes>

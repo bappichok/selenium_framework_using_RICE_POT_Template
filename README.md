@@ -10,6 +10,8 @@ A robust, production-ready UI Automation Framework built for absolute scale and 
 - **Data-Driven (JSON)**: Easily test dozens of scenarios by simply appending data to a JSON file—no Java code duplication required.
 - **Auto-Retries for Flakiness**: Automatically re-runs randomly failed tests (due to network drops) gracefully before failing the build.
 - **Rich HTML Reporting**: Fully integrated with **ExtentReports** and **Log4j2** for beautiful dashboards.
+- **Evidence Screenshots**: Captures full-page HTML/Chrome physical screenshots automatically upon any test failure and embeds them seamlessly into the reports.
+- **Historical Audit Trails**: ExtentReports dynamically generate unique timestamped file names (e.g., `ExtentReport_20260318_...html`) to preserve historic QA runs.
 - **CI/CD Cloud Ready**: Native GitHub Actions pipeline included for automated testing on pull requests.
 
 ---

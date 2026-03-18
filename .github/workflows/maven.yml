@@ -1,0 +1,39 @@
+name: Enterprise Framework Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  run-automated-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Code Repository
+      uses: actions/checkout@v4
+    
+    - name: Set up Enterprise JDK 17
+      uses: actions/setup-java@v4
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+        cache: 'maven'
+        
+    - name: Run Maven TestNG Automation
+      run: mvn -B -Dheadless=true clean test
+      
+    - name: Archive Test HTML Reports
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: ExtentReports-UI-Results
+        path: reports/ExtentReport.html
+        
+    - name: Archive Test Logs
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: Framework-Execution-Logs
+        path: logs/automation.log

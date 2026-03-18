@@ -33,6 +33,9 @@ public class BaseTest {
         if (browserName.equalsIgnoreCase("chrome")) {
             ChromeOptions options = new ChromeOptions();
             options.addArguments("--remote-allow-origins=*");
+            if (Boolean.parseBoolean(System.getProperty("headless", "false"))) {
+                options.addArguments("--headless", "--disable-gpu", "--window-size=1920,1080");
+            }
             driver.set(new ChromeDriver(options));
         } else if (browserName.equalsIgnoreCase("firefox")) {
             driver.set(new FirefoxDriver());
